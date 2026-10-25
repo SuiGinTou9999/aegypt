@@ -2,6 +2,9 @@
 #include "screen_dimensions.h"
 
 Viewport* VPInit(Viewport* v) {
+	v->xu =  H/10 * v->XZoom;
+	v->yu = -H/10 * v->YZoom;
+
 	setXPan(0, v, ABS);
 	setYPan(0, v, ABS);
 	setXZoom(1, v, ABS);
