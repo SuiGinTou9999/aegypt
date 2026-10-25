@@ -109,7 +109,9 @@ main.o: /mnt/shared/prgm/lab/3ds/aegypt/source/main.c \
  /opt/devkitpro/libctru/include/c2d/spritesheet.h \
  /opt/devkitpro/libctru/include/c2d/sprite.h \
  /opt/devkitpro/libctru/include/c2d/text.h \
- /opt/devkitpro/libctru/include/c2d/font.h
+ /opt/devkitpro/libctru/include/c2d/font.h \
+ /mnt/shared/prgm/lab/3ds/aegypt/source/screen_dimensions.h \
+ /mnt/shared/prgm/lab/3ds/aegypt/source/viewport.h
 /opt/devkitpro/libctru/include/3ds.h:
 /opt/devkitpro/libctru/include/3ds/types.h:
 /opt/devkitpro/libctru/include/3ds/result.h:
@@ -221,3 +223,5 @@ main.o: /mnt/shared/prgm/lab/3ds/aegypt/source/main.c \
 /opt/devkitpro/libctru/include/c2d/sprite.h:
 /opt/devkitpro/libctru/include/c2d/text.h:
 /opt/devkitpro/libctru/include/c2d/font.h:
+/mnt/shared/prgm/lab/3ds/aegypt/source/screen_dimensions.h:
+/mnt/shared/prgm/lab/3ds/aegypt/source/viewport.h:
