@@ -30,16 +30,8 @@ int main(int argc, char* argv[])
 
 	// Initialize viewport
 	Viewport vp;
-	vp.XPan = 	0;
-	vp.YPan = 	0;
-
-	vp.XZoom = 1.2;
-	vp.YZoom = 1.2;
-
-	vp.xu =		H / 10 * vp.XZoom;
-	vp.yu = -	(H / 10) * vp.YZoom;
-
 	Viewport *pvp = &vp;
+	VPInit(pvp);
 
 	// shameless plug
 	printf("AEgypt - von Dr. Soystein.\n");

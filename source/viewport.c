@@ -4,8 +4,8 @@
 Viewport* VPInit(Viewport* v) {
 	setXPan(0, v, ABS);
 	setYPan(0, v, ABS);
-	setXZoom(1.2, v, ABS);
-	setYZoom(1.2, v, ABS);
+	setXZoom(1, v, ABS);
+	setYZoom(1, v, ABS);
 
 	return v;
 }
@@ -87,7 +87,7 @@ float setXPan(float x, Viewport* v, Relativity r) {
 	if (r == ABS)
 		return v->XPan = x;
 	else if (r == REL)
-		return v->XPan += x;
+		return v->XPan += x/v->XZoom;
 	else
 		return 0;
 }
@@ -96,7 +96,7 @@ float setYPan(float y, Viewport* v, Relativity r) {
 	if (r == ABS)
 		return v->YPan = y;
 	else if (r == REL)
-		return v->YPan += y;
+		return v->YPan += y/v->YZoom;
 	else
 		return 0;
 }
