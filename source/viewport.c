@@ -30,11 +30,11 @@ bool DrawScale(Viewport *v, Dimension d) {
 	float thickness = 2;
 
 	if (d == X) {
-		for (float x = 0; x <= 8 / v->XZoom + v->XPan; ++x) {
+		for (float x = 0; x <= 9 / v->XZoom + v->XPan; ++x) {
 			C2D_DrawLine(	Trans(x, v, X), 0, clrLine, \
 										Trans(x, v, X), H, clrLine, thickness, 0);
 		}
-		for (float x = 0; x >= -8 / v->XZoom + v->XPan; --x) {
+		for (float x = 0; x >= -9 / v->XZoom + v->XPan; --x) {
 			C2D_DrawLine(	Trans(x, v, X), 0, clrLine, \
 										Trans(x, v, X), H, clrLine, thickness, 0);
 		}
