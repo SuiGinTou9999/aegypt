@@ -29,22 +29,28 @@ bool DrawScale(Viewport *v, Dimension d) {
 	u32 clrLine = C2D_Color32(0xCF, 0xCF, 0xCF, 0xFF);                           
 	float thickness = 2;
 
+	float logXZoom = logf(v->XZoom)/logf(1.2);
+	float logYZoom = logf(v->YZoom)/logf(1.2);
+
+	float XGap = powf(10, -floor(logXZoom / 12));
+	float YGap = powf(10, -floor(logYZoom / 9));
+
 	if (d == X) {
-		for (float x = 0; x <= 9 / v->XZoom + v->XPan; ++x) {
+		for (float x = 0; x <= 9 / v->XZoom + v->XPan; x += XGap) {
 			C2D_DrawLine(	Trans(x, v, X), 0, clrLine, \
 										Trans(x, v, X), H, clrLine, thickness, 0);
 		}
-		for (float x = 0; x >= -9 / v->XZoom + v->XPan; --x) {
+		for (float x = 0; x >= -9 / v->XZoom + v->XPan; x -= XGap) {
 			C2D_DrawLine(	Trans(x, v, X), 0, clrLine, \
 										Trans(x, v, X), H, clrLine, thickness, 0);
 		}
 		return true;
 	} else if (d == Y) {
-		for (float y = 0; y <= 5 / v->YZoom + v->YPan; ++y) {
+		for (float y = 0; y <= 5 / v->YZoom + v->YPan; y += YGap) {
 			C2D_DrawLine(	0, Trans(y, v, Y), clrLine, \
 										W, Trans(y, v, Y), clrLine, thickness, 0);
 		}
-		for (float y = 0; y >= -5 / v->YZoom + v->YPan; --y) {
+		for (float y = 0; y >= -5 / v->YZoom + v->YPan; y -= YGap) {
 			C2D_DrawLine(	0, Trans(y, v, Y), clrLine, \
 										W, Trans(y, v, Y), clrLine, thickness, 0);
 		}
