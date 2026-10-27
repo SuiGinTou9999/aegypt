@@ -52,4 +52,9 @@ float Trans(float, Viewport*, Dimension);
 bool DrawScale(Viewport*, Dimension);
 bool DrawAxis(Viewport*, Dimension);
 
+float getMinX(Viewport*);
+float getMaxX(Viewport*);
+float getMinY(Viewport*);
+float getMaxY(Viewport*);
+
 #endif

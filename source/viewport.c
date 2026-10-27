@@ -32,8 +32,8 @@ bool DrawScale(Viewport *v, Dimension d) {
 	float logXZoom = logf(v->XZoom)/logf(1.2);
 	float logYZoom = logf(v->YZoom)/logf(1.2);
 
-	float XGap = powf(10, -floor(logXZoom / 12));
-	float YGap = powf(10, -floor(logYZoom / 9));
+	float XGap = powf(10, -floor(logXZoom / 13));
+	float YGap = powf(10, -floor(logYZoom / 10));
 
 	if (d == X) {
 		for (float x = 0; x <= 9 / v->XZoom + v->XPan; x += XGap) {
@@ -126,4 +126,20 @@ float setYZoom(float y, Viewport* v, Relativity r) {
 		return v->yu *= y, v->YZoom *= y;
 	else
 		return 1;
+}
+
+float getMinX(Viewport* v) {
+	return v->XPan - 400.0f/240.0f * H / (2 * v->xu);
+}
+
+float getMaxX(Viewport* v) {
+	return v->XPan + 400.0f/240.0f * H / (2 * v->xu);
+}
+
+float getMinY(Viewport* v) {
+	return -(v->YPan - H / (2 * v->yu));
+}
+
+float getMaxY(Viewport* v) {
+	return -(v->YPan + H / (2 * v->yu));
 }
