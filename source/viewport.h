@@ -24,9 +24,15 @@ typedef enum {
 typedef struct {
 	float XPan; // viewport x-pan, in units
 	float YPan;
+
+	float XPanStep; // typical panning step, in units
+	float YPanStep;
 	
 	float XZoom; // viewport x-zoom
 	float YZoom;
+
+	float XZoomFactor; // typical zooming factor
+	float YZoomFactor;
 
 	float xu; // unit vector for x-axis in px/u
 	float yu; // similar, but must be negated*

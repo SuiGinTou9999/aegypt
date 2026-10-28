@@ -7,8 +7,13 @@ Viewport* VPInit(Viewport* v) {
 
 	setXPan(0, v, ABS);
 	setYPan(0, v, ABS);
+	v->XPanStep = 1.0;
+	v->YPanStep = 1.0;
+
 	setXZoom(1, v, ABS);
 	setYZoom(1, v, ABS);
+	v->XZoomFactor = 1.2;
+	v->YZoomFactor = 1.2;
 
 	return v;
 }

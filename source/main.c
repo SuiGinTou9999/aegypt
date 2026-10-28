@@ -28,6 +28,7 @@ int main(int argc, char* argv[])
 	u32 clrRed   = C2D_Color32(0xFF, 0x00, 0x00, 0xFF);                           
 	u32 clrGreen = C2D_Color32(0x00, 0x7F, 0x00, 0xFF);                           
 	u32 clrBlue  = C2D_Color32(0x00, 0x00, 0xFF, 0xFF);
+	u32 clrCyan  = C2D_Color32(0x00, 0xCF, 0xAF, 0xFF);
 
 	// Initialize viewport
 	Viewport vp;
@@ -58,6 +59,9 @@ int main(int argc, char* argv[])
 		float f(float x) {
 			return sin(x);
 		}
+		float g(float x) {
+			return 4 + sin(x)/x;
+		}
 
 		C2D_DrawLine(	Trans(-5, pvp, X), Trans(-5, pvp, Y), clrRed, \
 									Trans(10, pvp, X), Trans(10, pvp, Y), clrRed, 2, 0);
@@ -68,6 +72,12 @@ int main(int argc, char* argv[])
 		for (float x = getMinX(pvp); x <= getMaxX(pvp); x += dx) {
 			C2D_DrawLine(	Trans(x, pvp, X), Trans(f(x), pvp, Y), clrBlue, \
 										Trans(x+dx, pvp, X), Trans(f(x+dx), pvp, Y), clrBlue, \
+										2, 0);
+		}
+
+		for (float x = getMinX(pvp); x <= getMaxX(pvp); x += dx) {
+			C2D_DrawLine(	Trans(x, pvp, X), Trans(g(x), pvp, Y), clrCyan, \
+										Trans(x+dx, pvp, X), Trans(g(x+dx), pvp, Y), clrCyan, \
 										2, 0);
 		}
 
@@ -97,22 +107,22 @@ bool ReadInput(Viewport* v) {
 
 	if (kDown) {
 		if (kDown & KEY_DRIGHT)
-			setXPan(1, v, REL);
+			setXPan(v->XPanStep, v, REL);
 		if (kDown & KEY_DLEFT)
-			setXPan(-1, v, REL);
+			setXPan(-v->XPanStep, v, REL);
 		if (kDown & KEY_DUP)
-			setYPan(1, v, REL);
+			setYPan(v->YPanStep, v, REL);
 		if (kDown & KEY_DDOWN)
-			setYPan(-1, v, REL);
+			setYPan(-v->YPanStep, v, REL);
 
 		if (kDown & KEY_X)
-			setXZoom(1.2, v, REL);
+			setXZoom(v->XZoomFactor, v, REL);
 		if (kDown & KEY_Y)
-			setYZoom(1.2, v, REL);
+			setYZoom(v->YZoomFactor, v, REL);
 		if (kDown & KEY_A)
-			setXZoom(1/1.2, v, REL);
+			setXZoom(1/v->XZoomFactor, v, REL);
 		if (kDown & KEY_B)
-			setYZoom(1/1.2, v, REL);
+			setYZoom(1/v->YZoomFactor, v, REL);
 
 		if (kDown & KEY_SELECT) 
 			VPInit(v);
