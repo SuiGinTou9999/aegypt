@@ -60,7 +60,7 @@ int main(int argc, char* argv[])
 			return sin(x);
 		}
 		float g(float x) {
-			return 4 + sin(x)/x;
+			return cos(x)/x;
 		}
 
 		C2D_DrawLine(	Trans(-5, pvp, X), Trans(-5, pvp, Y), clrRed, \
@@ -68,7 +68,7 @@ int main(int argc, char* argv[])
 		C2D_DrawLine(	Trans(-5, pvp, X), Trans(5, pvp, Y), clrGreen, \
 									Trans(-5, pvp, X), Trans(-7, pvp, Y), clrGreen, 2, 0);
 
-		float dx = (getMaxX(pvp) - getMinX(pvp))/100;
+		float dx = 2.0 * M_PI * (getMaxX(pvp) - getMinX(pvp))/1000.0f;
 		for (float x = getMinX(pvp); x <= getMaxX(pvp); x += dx) {
 			C2D_DrawLine(	Trans(x, pvp, X), Trans(f(x), pvp, Y), clrBlue, \
 										Trans(x+dx, pvp, X), Trans(f(x+dx), pvp, Y), clrBlue, \
@@ -82,7 +82,7 @@ int main(int argc, char* argv[])
 		}
 
 		// points
-		C2D_DrawCircleSolid(Trans(-1, pvp, X), Trans(-3, pvp, Y), 0, 3, clrGreen);
+		C2D_DrawCircleSolid(Trans(-1, pvp, X), Trans(-3, pvp, Y), 0, 2, clrGreen);
 
 		C3D_FrameEnd(0);
 	}
@@ -120,9 +120,9 @@ bool ReadInput(Viewport* v) {
 		if (kDown & KEY_Y)
 			setYZoom(v->YZoomFactor, v, REL);
 		if (kDown & KEY_A)
-			setXZoom(1/v->XZoomFactor, v, REL);
+			setXZoom(1.0f/v->XZoomFactor, v, REL);
 		if (kDown & KEY_B)
-			setYZoom(1/v->YZoomFactor, v, REL);
+			setYZoom(1.0f/v->YZoomFactor, v, REL);
 
 		if (kDown & KEY_SELECT) 
 			VPInit(v);

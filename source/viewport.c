@@ -2,8 +2,8 @@
 #include "screen_dimensions.h"
 
 Viewport* VPInit(Viewport* v) {
-	v->xu =  H/10 * v->XZoom;
-	v->yu = -H/10 * v->YZoom;
+	v->xu =  H/10;
+	v->yu = -H/10;
 
 	setXPan(0, v, ABS);
 	setYPan(0, v, ABS);
@@ -12,18 +12,20 @@ Viewport* VPInit(Viewport* v) {
 
 	setXZoom(1, v, ABS);
 	setYZoom(1, v, ABS);
-	v->XZoomFactor = 1.2;
-	v->YZoomFactor = 1.2;
+	//v->XZoomFactor = 1.584893192; // 5rt(10)
+	//v->YZoomFactor = 1.584893192;
+	v->XZoomFactor = 1.528142136; // 5rt(25/3);
+	v->YZoomFactor = 1.379729661; // 5rt(5)
 
 	return v;
 }
 
 float Trans(float r, Viewport *v, Dimension d) {
 	if (d == X) {
-		return (r - v->XPan) * v->xu + W/2;
+		return W/2 + v->xu * v->XZoom * (r - v->XPan);
 	}
 	if (d == Y) {
-		return (r - v->YPan) * v->yu + H/2;
+		return H/2 + v->yu * v->YZoom * (r - v->YPan);
 	}
 	else {
 		return 0;
@@ -34,11 +36,11 @@ bool DrawScale(Viewport *v, Dimension d) {
 	u32 clrLine = C2D_Color32(0xCF, 0xCF, 0xCF, 0xFF);                           
 	float thickness = 2;
 
-	float logXZoom = logf(v->XZoom)/logf(1.2);
-	float logYZoom = logf(v->YZoom)/logf(1.2);
+	float logXZoom = logf(v->XZoom)/logf(v->XZoomFactor);
+	float logYZoom = logf(v->YZoom)/logf(v->YZoomFactor);
 
-	float XGap = powf(10, -floor(logXZoom / 13));
-	float YGap = powf(10, -floor(logYZoom / 10));
+	float XGap = powf(25.0f/3.0f, -floor(logXZoom / 5));
+	float YGap = powf(5, -floor(logYZoom / 5));
 
 	if (d == X) {
 		for (float x = 0; x <= 9 / v->XZoom + v->XPan; x += XGap) {
@@ -69,12 +71,12 @@ bool DrawAxis(Viewport* v, Dimension d) {
 	u32 clrBlack = C2D_Color32(0x00, 0x00, 0x00, 0xFF);                           
 	if (d == X) {
 		return \
-		C2D_DrawLine(	0, Trans(-v->YPan, v, Y) + v->YPan*v->yu, clrBlack, \
-			 						W, Trans(-v->YPan, v, Y) + v->YPan*v->yu, clrBlack, 2, 0);
+		C2D_DrawLine(	0, Trans(0, v, Y), clrBlack, \
+			 						W, Trans(0, v, Y), clrBlack, 2, 0);
 	} else if (d == Y) {
 		return \
-		C2D_DrawLine(	Trans(-v->XPan, v, X) + v->XPan*v->xu, 0, clrBlack, \
-									Trans(-v->XPan, v, X) + v->XPan*v->xu, H, clrBlack, 2, 0);
+		C2D_DrawLine(	Trans(0, v, X), 0, clrBlack, \
+									Trans(0, v, X), H, clrBlack, 2, 0);
 	}
 	else {
 		return false;
@@ -117,34 +119,34 @@ float setYPan(float y, Viewport* v, Relativity r) {
 
 float setXZoom(float x, Viewport* v, Relativity r) {
 	if (r == ABS)
-		return v->xu = H/10 * x, v->XZoom = x;
+		return v->XZoom = x;
 	else if (r == REL)
-		return v->xu *= x, v->XZoom *= x;
+		return v->XZoom *= x;
 	else
 		return 1;
 }
 
 float setYZoom(float y, Viewport* v, Relativity r) {
 	if (r == ABS)
-		return v->yu = -H/10 * y, v->YZoom = y;
+		return v->YZoom = y;
 	else if (r == REL)
-		return v->yu *= y, v->YZoom *= y;
+		return v->YZoom *= y;
 	else
 		return 1;
 }
 
 float getMinX(Viewport* v) {
-	return v->XPan - 400.0f/240.0f * H / (2 * v->xu);
+	return -25.0f/3.0f / v->XZoom + v->XPan;
 }
 
 float getMaxX(Viewport* v) {
-	return v->XPan + 400.0f/240.0f * H / (2 * v->xu);
+	return +25.0f/3.0f / v->XZoom + v->XPan;
 }
 
 float getMinY(Viewport* v) {
-	return -(v->YPan - H / (2 * v->yu));
+	return -5/v->YZoom + v->YPan;
 }
 
 float getMaxY(Viewport* v) {
-	return -(v->YPan + H / (2 * v->yu));
+	return +5/v->YZoom + v->YPan;
 }
