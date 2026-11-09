@@ -35,7 +35,7 @@ int main(int argc, char* argv[])
 	Viewport *pvp = &vp;
 	VPInit(pvp);
 
-	// shameless plug
+	// shameless self-attribution
 	printf("AEgypt - von Dr. Soystein.\n");
 
 	// Main loop
