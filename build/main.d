@@ -1,4 +1,4 @@
-main.o: /mnt/shared/prgm/lab/3ds/aegypt/source/main.c \
+main.o: /mnt/shared/prgm/lab/3ds/aegypt/source/main.cpp \
  /opt/devkitpro/libctru/include/3ds.h \
  /opt/devkitpro/libctru/include/3ds/types.h \
  /opt/devkitpro/libctru/include/3ds/result.h \

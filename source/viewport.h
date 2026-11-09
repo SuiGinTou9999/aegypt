@@ -1,5 +1,5 @@
-#ifndef VIEWPORT
-#define VIEWPORT
+#ifndef VIEWPORT_H
+#define VIEWPORT_H
 
 #include <unistd.h>
 #include <stdio.h>
@@ -10,29 +10,29 @@
 #include <3ds.h>
 #include <citro2d.h>
 
-typedef enum {
+enum class Dimension {
 	X,
 	Y,
 	Z
-} Dimension;
+};
 
-typedef enum {
-	ABS,
-	REL
-} Relativity;
+enum class Relativity {
+	absolute,
+	relative
+};
 
 typedef struct {
-	float XPan; // viewport x-pan, in units
-	float YPan;
+	float xPan; // viewport x-pan, in units
+	float yPan;
 
-	float XPanStep; // typical panning step, in units
-	float YPanStep;
+	float xPanStep; // default panning step, in units
+	float yPanStep;
 	
-	float XZoom; // viewport x-zoom
-	float YZoom;
+	float xZoom; // viewport x-zoom
+	float yZoom;
 
-	float XZoomFactor; // typical zooming factor
-	float YZoomFactor;
+	float xZoomFactor; // typical zooming factor
+	float yZoomFactor;
 
 	float xu; // unit vector for x-axis in px/u
 	float yu; // similar, but must be negated*
@@ -42,7 +42,7 @@ typedef struct {
 	 		direct them like cartesian displacements, and vice versa */
 } Viewport;
 
-Viewport* VPInit(Viewport*);
+Viewport* viewportInit(Viewport*);
 
 float getXPan(Viewport*);
 float getYPan(Viewport*);
@@ -54,9 +54,9 @@ float setYPan(float, Viewport*, Relativity);
 float setXZoom(float, Viewport*, Relativity);
 float setYZoom(float, Viewport*, Relativity);
 
-float Trans(float, Viewport*, Dimension);
-bool DrawScale(Viewport*, Dimension);
-bool DrawAxis(Viewport*, Dimension);
+float T(float, Viewport*, Dimension);
+bool drawScale(Viewport*, Dimension);
+bool drawAxis(Viewport*, Dimension);
 
 float getMinX(Viewport*);
 float getMaxX(Viewport*);

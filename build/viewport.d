@@ -1,4 +1,4 @@
-viewport.o: /mnt/shared/prgm/lab/3ds/aegypt/source/viewport.c \
+viewport.o: /mnt/shared/prgm/lab/3ds/aegypt/source/viewport.cpp \
  /mnt/shared/prgm/lab/3ds/aegypt/source/viewport.h \
  /opt/devkitpro/libctru/include/3ds.h \
  /opt/devkitpro/libctru/include/3ds/types.h \

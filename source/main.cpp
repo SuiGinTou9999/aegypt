@@ -9,6 +9,10 @@
 #include "viewport.h"
 
 bool ReadInput(Viewport*);
+
+// Test functions
+float f(float x);
+float g(float x);
 		
 int main(int argc, char* argv[])
 {
@@ -17,23 +21,26 @@ int main(int argc, char* argv[])
 	C2D_Init(C2D_DEFAULT_MAX_OBJECTS);
 	C2D_Prepare();
 	PrintConsole* c = consoleInit(GFX_BOTTOM, NULL);
-	c->fg = 2; // green for the hax0r aesthetic
+	c->fg = 2; // green for hax0r aesthetic
 
 	C3D_RenderTarget *top = C2D_CreateScreenTarget(GFX_TOP, GFX_LEFT);
 
 	// Create colors                                                              
+	u32 clrRed   = C2D_Color32(0xFF, 0x00, 0x00, 0xFF);                           
+	u32 clrBlue  = C2D_Color32(0x00, 0x00, 0xFF, 0xFF);
+	u32 clrGreen = C2D_Color32(0x00, 0x7F, 0x00, 0xFF);                           
+	u32 clrCyan  = C2D_Color32(0x00, 0xCF, 0xAF, 0xFF);
+	u32 clrMagenta  = C2D_Color32(0xFF, 0x00, 0xFF, 0xFF);
+	u32 clrYellow  = C2D_Color32(0xCF, 0xCF, 0x00, 0xFF);
 	u32 clrBlack = C2D_Color32(0x00, 0x00, 0x00, 0xFF);                           
+
 	u32 clrGray = C2D_Color32(0x7F, 0x7F, 0x7F, 0xFF);                           
 	u32 clrWhite = C2D_Color32(0xFF, 0xFF, 0xFF, 0xFF);                           
-	u32 clrRed   = C2D_Color32(0xFF, 0x00, 0x00, 0xFF);                           
-	u32 clrGreen = C2D_Color32(0x00, 0x7F, 0x00, 0xFF);                           
-	u32 clrBlue  = C2D_Color32(0x00, 0x00, 0xFF, 0xFF);
-	u32 clrCyan  = C2D_Color32(0x00, 0xCF, 0xAF, 0xFF);
 
 	// Initialize viewport
 	Viewport vp;
 	Viewport *pvp = &vp;
-	VPInit(pvp);
+	viewportInit(pvp);
 
 	// shameless self-attribution
 	printf("AEgypt - von Dr. Soystein.\n");
@@ -56,33 +63,27 @@ int main(int argc, char* argv[])
 				break;
 
 		// functions
-		float f(float x) {
-			return sin(x);
-		}
-		float g(float x) {
-			return cos(x)/x;
-		}
 
-		C2D_DrawLine(	Trans(-5, pvp, X), Trans(-5, pvp, Y), clrRed, \
-									Trans(10, pvp, X), Trans(10, pvp, Y), clrRed, 2, 0);
-		C2D_DrawLine(	Trans(-5, pvp, X), Trans(5, pvp, Y), clrGreen, \
-									Trans(-5, pvp, X), Trans(-7, pvp, Y), clrGreen, 2, 0);
+		C2D_DrawLine(	T(-5, pvp, Dimension::X), T(-5, pvp, Dimension::Y), clrRed, \
+									T(10, pvp, Dimension::X), T(10, pvp, Dimension::Y), clrRed, 2, 0);
+		C2D_DrawLine(	T(-5, pvp, Dimension::X), T(5, pvp, Dimension::Y), clrGreen, \
+									T(-5, pvp, Dimension::X), T(-7, pvp, Dimension::Y), clrGreen, 2, 0);
 
 		float dx = 2.0 * M_PI * (getMaxX(pvp) - getMinX(pvp))/1000.0f;
 		for (float x = getMinX(pvp); x <= getMaxX(pvp); x += dx) {
-			C2D_DrawLine(	Trans(x, pvp, X), Trans(f(x), pvp, Y), clrBlue, \
-										Trans(x+dx, pvp, X), Trans(f(x+dx), pvp, Y), clrBlue, \
+			C2D_DrawLine(	T(x, pvp, Dimension::X), T(f(x), pvp, Dimension::Y), clrBlue, \
+										T(x+dx, pvp, Dimension::X), T(f(x+dx), pvp, Dimension::Y), clrBlue, \
 										2, 0);
 		}
 
 		for (float x = getMinX(pvp); x <= getMaxX(pvp); x += dx) {
-			C2D_DrawLine(	Trans(x, pvp, X), Trans(g(x), pvp, Y), clrCyan, \
-										Trans(x+dx, pvp, X), Trans(g(x+dx), pvp, Y), clrCyan, \
+			C2D_DrawLine(	T(x, pvp, Dimension::X), T(g(x), pvp, Dimension::Y), clrCyan, \
+										T(x+dx, pvp, Dimension::X), T(g(x+dx), pvp, Dimension::Y), clrCyan, \
 										2, 0);
 		}
 
 		// points
-		C2D_DrawCircleSolid(Trans(-1, pvp, X), Trans(-3, pvp, Y), 0, 2, clrGreen);
+		C2D_DrawCircleSolid(T(-1, pvp, Dimension::X), T(-3, pvp, Dimension::Y), 0, 2, clrGreen);
 
 		C3D_FrameEnd(0);
 	}
@@ -107,32 +108,39 @@ bool ReadInput(Viewport* v) {
 
 	if (kDown) {
 		if (kDown & KEY_DRIGHT)
-			setXPan(v->XPanStep, v, REL);
+			setXPan(v->xPanStep, v, Relativity::relative);
 		if (kDown & KEY_DLEFT)
-			setXPan(-v->XPanStep, v, REL);
+			setXPan(-v->xPanStep, v, Relativity::relative);
 		if (kDown & KEY_DUP)
-			setYPan(v->YPanStep, v, REL);
+			setYPan(v->yPanStep, v, Relativity::relative);
 		if (kDown & KEY_DDOWN)
-			setYPan(-v->YPanStep, v, REL);
+			setYPan(-v->yPanStep, v, Relativity::relative);
 
 		if (kDown & KEY_X)
-			setXZoom(v->XZoomFactor, v, REL);
+			setXZoom(v->xZoomFactor, v, Relativity::relative);
 		if (kDown & KEY_Y)
-			setYZoom(v->YZoomFactor, v, REL);
+			setYZoom(v->yZoomFactor, v, Relativity::relative);
 		if (kDown & KEY_A)
-			setXZoom(1.0f/v->XZoomFactor, v, REL);
+			setXZoom(1.0f/v->xZoomFactor, v, Relativity::relative);
 		if (kDown & KEY_B)
-			setYZoom(1.0f/v->YZoomFactor, v, REL);
+			setYZoom(1.0f/v->yZoomFactor, v, Relativity::relative);
 
 		if (kDown & KEY_SELECT) 
-			VPInit(v);
+			viewportInit(v);
 	}
 
-	DrawScale(v, X);
-	DrawScale(v, Y);
+	drawScale(v, Dimension::X);
+	drawScale(v, Dimension::Y);
 
-	DrawAxis(v, X);
-	DrawAxis(v, Y);
+	drawAxis(v, Dimension::X);
+	drawAxis(v, Dimension::Y);
 
 	return false;
+}
+
+float f(float x) {
+	return sin(x);
+}
+float g(float x) {
+	return cos(x)/x;
 }
