@@ -68,7 +68,16 @@ main.o: /mnt/shared/prgm/lab/3ds/aegypt/source/main.cpp \
  /opt/devkitpro/libctru/include/3ds/services/qtmc.h \
  /opt/devkitpro/libctru/include/3ds/services/srvpm.h \
  /opt/devkitpro/libctru/include/3ds/services/loader.h \
+ /opt/devkitpro/libctru/include/3ds/services/mcucam.h \
+ /opt/devkitpro/libctru/include/3ds/services/mcu_common.h \
+ /opt/devkitpro/libctru/include/3ds/services/mcugpu.h \
+ /opt/devkitpro/libctru/include/3ds/services/mcuhid.h \
+ /opt/devkitpro/libctru/include/3ds/services/mcurtc.h \
+ /opt/devkitpro/libctru/include/3ds/services/mcusnd.h \
+ /opt/devkitpro/libctru/include/3ds/services/mcunwm.h \
  /opt/devkitpro/libctru/include/3ds/services/mcuhwc.h \
+ /opt/devkitpro/libctru/include/3ds/services/mcupls.h \
+ /opt/devkitpro/libctru/include/3ds/services/mcucdc.h \
  /opt/devkitpro/libctru/include/3ds/services/cdcchk.h \
  /opt/devkitpro/libctru/include/3ds/gpu/gx.h \
  /opt/devkitpro/libctru/include/3ds/gpu/gpu.h \
@@ -181,7 +190,16 @@ main.o: /mnt/shared/prgm/lab/3ds/aegypt/source/main.cpp \
 /opt/devkitpro/libctru/include/3ds/services/qtmc.h:
 /opt/devkitpro/libctru/include/3ds/services/srvpm.h:
 /opt/devkitpro/libctru/include/3ds/services/loader.h:
+/opt/devkitpro/libctru/include/3ds/services/mcucam.h:
+/opt/devkitpro/libctru/include/3ds/services/mcu_common.h:
+/opt/devkitpro/libctru/include/3ds/services/mcugpu.h:
+/opt/devkitpro/libctru/include/3ds/services/mcuhid.h:
+/opt/devkitpro/libctru/include/3ds/services/mcurtc.h:
+/opt/devkitpro/libctru/include/3ds/services/mcusnd.h:
+/opt/devkitpro/libctru/include/3ds/services/mcunwm.h:
 /opt/devkitpro/libctru/include/3ds/services/mcuhwc.h:
+/opt/devkitpro/libctru/include/3ds/services/mcupls.h:
+/opt/devkitpro/libctru/include/3ds/services/mcucdc.h:
 /opt/devkitpro/libctru/include/3ds/services/cdcchk.h:
 /opt/devkitpro/libctru/include/3ds/gpu/gx.h:
 /opt/devkitpro/libctru/include/3ds/gpu/gpu.h:
